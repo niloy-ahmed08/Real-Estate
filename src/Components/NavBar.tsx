@@ -215,7 +215,7 @@ const Navbar = () => {
               to="/contact"
               className="flex items-center justify-center gap-2 bg-[#252525] text-white py-3 text-sm"
             >
-              Get In Touch <FiArrowUpRight />
+              Get In touch <FiArrowUpRight />
             </Link>
           </div>
 
