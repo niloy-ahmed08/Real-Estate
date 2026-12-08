@@ -1,5 +1,6 @@
 
 import { FiArrowUpRight } from "react-icons/fi";
+import { motion } from "motion/react";
 
 const services = [
   {
@@ -43,6 +44,30 @@ const services = [
   },
 ];
 
+const revealVariants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+const cardContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
 const OurServices = () => {
   return (
     <section className="bg-white px-5 py-24 md:px-10 lg:px-16 lg:py-32">
@@ -50,31 +75,58 @@ const OurServices = () => {
 
         {/* Section Heading */}
         <div className="mb-16 grid gap-6 md:grid-cols-2 md:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.22em] text-[#A58B62]">
-              HOW WE CAN HELP
-            </p>
 
-            <h2 className="mt-5 max-w-xl font-serif text-4xl leading-[1.15] text-[#202522] sm:text-5xl lg:text-6xl">
+          <motion.div
+            variants={cardContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <motion.p
+              variants={revealVariants}
+              className="text-xs font-semibold tracking-[0.22em] text-[#A58B62]"
+            >
+              HOW WE CAN HELP
+            </motion.p>
+
+            <motion.h2
+              variants={revealVariants}
+              className="mt-5 max-w-xl font-serif text-4xl leading-[1.15] text-[#202522] sm:text-5xl lg:text-6xl"
+            >
               The right move
               <span className="block text-[#A58B62]">
                 starts here.
               </span>
-            </h2>
-          </div>
+            </motion.h2>
+          </motion.div>
 
-          <p className="max-w-md text-sm leading-7 text-gray-500 md:ml-auto md:text-base">
+          <motion.p
+            variants={revealVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="max-w-md text-sm leading-7 text-gray-500 md:ml-auto md:text-base"
+          >
             Every property journey is different. Whether you are
             looking for a home, planning to sell, or searching
             for a rental, we are here to help you take the next step.
-          </p>
+          </motion.p>
         </div>
 
         {/* Services */}
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          variants={cardContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
+          className="grid gap-10 md:grid-cols-2 lg:grid-cols-3"
+        >
           {services.map((service) => (
-            <article
+            <motion.article
               key={service.id}
+              variants={revealVariants}
+              whileHover={{ y: -5 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
               className="group"
             >
               {/* Image */}
@@ -119,9 +171,9 @@ const OurServices = () => {
                   />
                 </a>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
 
       </div>
     </section>

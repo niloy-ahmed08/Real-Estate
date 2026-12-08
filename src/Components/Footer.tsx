@@ -1,7 +1,4 @@
 
-
-
-
 import { Link } from "react-router";
 import {
   FiArrowUpRight,
@@ -12,12 +9,13 @@ import {
   FiPhone,
   FiMail,
 } from "react-icons/fi";
+import { motion } from "motion/react";
 
 const quickLinks = [
-  { label: "Home", to: "/" },
-  { label: "Properties", to: "/properties" },
-  { label: "About Us", to: "/about" },
-  { label: "Our Services", to: "/services" },
+  { label: "Home", to: "/home" },
+  { label: "Properties", to: "/property" },
+  { label: "About Us", to: "/aboutus" },
+  { label: "Our Services", to: "/project" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -34,16 +32,46 @@ const socialLinks = [
   { label: "LinkedIn", icon: FiLinkedin, href: "#" },
 ];
 
+const revealVariants = {
+  hidden: {
+    opacity: 0,
+    y: 22,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+const footerContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.13,
+    },
+  },
+};
+
 const Footer = () => {
   return (
-    <footer className="bg-[#171B18] px-5 text-white sm:px-8 lg:px-16">
+    <footer className="overflow-hidden bg-[#171B18] px-5 text-white sm:px-8 lg:px-16">
       <div className="mx-auto max-w-7xl">
 
         {/* Main Footer */}
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1fr] lg:gap-12 lg:py-14">
+        <motion.div
+          variants={footerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1fr] lg:gap-12 lg:py-14"
+        >
 
           {/* Brand */}
-          <div>
+          <motion.div variants={revealVariants}>
             <Link
               to="/"
               className="inline-block font-serif text-3xl tracking-wide"
@@ -64,16 +92,16 @@ const Footer = () => {
                   aria-label={label}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-9 w-9 items-center justify-center border border-white/15 text-white/60 transition-colors duration-300 hover:border-[#C5A46D] hover:text-[#C5A46D]"
+                  className="flex h-9 w-9 items-center justify-center border border-white/15 text-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A46D] hover:text-[#C5A46D]"
                 >
                   <Icon size={16} />
                 </a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Quick Links */}
-          <div>
+          <motion.div variants={revealVariants}>
             <h3 className="text-sm font-semibold text-white">
               Explore
             </h3>
@@ -83,17 +111,17 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-white/50 transition-colors duration-300 hover:text-[#C5A46D]"
+                    className="inline-block text-sm text-white/50 transition-all duration-300 hover:translate-x-1 hover:text-[#C5A46D]"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Services */}
-          <div>
+          <motion.div variants={revealVariants}>
             <h3 className="text-sm font-semibold text-white">
               Our Services
             </h3>
@@ -103,17 +131,17 @@ const Footer = () => {
                 <li key={service.label}>
                   <Link
                     to={service.to}
-                    className="text-sm text-white/50 transition-colors duration-300 hover:text-[#C5A46D]"
+                    className="inline-block text-sm text-white/50 transition-all duration-300 hover:translate-x-1 hover:text-[#C5A46D]"
                   >
                     {service.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Contact */}
-          <div>
+          <motion.div variants={revealVariants}>
             <h3 className="text-sm font-semibold text-white">
               Get in Touch
             </h3>
@@ -166,16 +194,28 @@ const Footer = () => {
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               />
             </Link>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom Footer */}
-        <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-white/35">
+        <motion.div
+          variants={footerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <motion.p
+            variants={revealVariants}
+            className="text-xs text-white/35"
+          >
             © {new Date().getFullYear()} ESTORA. All rights reserved.
-          </p>
+          </motion.p>
 
-          <div className="flex items-center gap-5">
+          <motion.div
+            variants={revealVariants}
+            className="flex items-center gap-5"
+          >
             <Link
               to="/privacy-policy"
               className="text-xs text-white/35 transition-colors hover:text-[#C5A46D]"
@@ -189,8 +229,8 @@ const Footer = () => {
             >
               Terms of Use
             </Link>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
       </div>
     </footer>
@@ -198,4 +238,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

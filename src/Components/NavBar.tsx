@@ -1,5 +1,9 @@
+
 import { useState, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router";
+import type { NavLinkRenderProps } from "react-router";
+import type { KeyboardEvent } from "react";
+
 import {
   FiMenu,
   FiX,
@@ -11,9 +15,9 @@ import {
 
 const navLinks = [
   { name: "Home", path: "/" },
-  { name: "Properties", path: "/properties" },
-  { name: "Projects", path: "/projects" },
-  { name: "About Us", path: "/about" },
+  { name: "Properties", path: "/property" },
+  { name: "Projects", path: "/project" },
+  { name: "About Us", path: "/aboutus" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -25,28 +29,39 @@ const Navbar = () => {
   // Scroll effect
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+
     onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Route বদলালে মেনু বন্ধ
+  // Route change হলে menu বন্ধ
   useEffect(() => {
     setIsMenuOpen(false);
   }, [pathname]);
 
-  // Body scroll lock + Esc key
+  // Body scroll lock + Escape key
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
-    const onKey = (e) => e.key === "Escape" && setIsMenuOpen(false);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+
     window.addEventListener("keydown", onKey);
+
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
   }, [isMenuOpen]);
 
-  const desktopLink = ({ isActive }) =>
+  // Desktop active link style
+  const desktopLink = ({ isActive }: NavLinkRenderProps) =>
     `relative py-2 text-[13px] font-medium tracking-wide transition-colors duration-300
      after:absolute after:left-0 after:-bottom-0.5 after:h-[1.5px] after:bg-[#B18A58]
      after:transition-all after:duration-300
@@ -72,6 +87,7 @@ const Navbar = () => {
             >
               <FiPhone size={12} /> +880 1700-000000
             </a>
+
             <a
               href="mailto:info@estora.com"
               className="flex items-center gap-2 hover:text-[#B18A58] transition-colors"
@@ -79,7 +95,10 @@ const Navbar = () => {
               <FiMail size={12} /> info@estora.com
             </a>
           </div>
-          <p className="text-white/60">Sat – Thu : 9:00 AM – 7:00 PM</p>
+
+          <p className="text-white/60">
+            Sat – Thu : 9:00 AM – 7:00 PM
+          </p>
         </div>
       </div>
 
@@ -100,6 +119,7 @@ const Navbar = () => {
             <span className="text-[25px] font-semibold tracking-[0.12em] text-[#242424]">
               ESTORA<span className="text-[#B18A58]">.</span>
             </span>
+
             <span className="text-[9px] tracking-[0.32em] text-[#77736D] uppercase">
               Real Estate & Properties
             </span>
@@ -127,11 +147,13 @@ const Navbar = () => {
             >
               <FiUser size={15} /> Login
             </Link>
+
             <Link
               to="/contact"
               className="group flex items-center gap-3 bg-[#252525] text-white px-6 py-3.5 text-[12px] tracking-wide hover:bg-[#B18A58] transition-all duration-300"
             >
               Get In Touch
+
               <FiArrowUpRight
                 size={16}
                 className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -171,7 +193,7 @@ const Navbar = () => {
               key={link.path}
               to={link.path}
               end={link.path === "/"}
-              className={({ isActive }) =>
+              className={({ isActive }: NavLinkRenderProps) =>
                 `py-3.5 text-sm font-medium border-b border-[#F1EEE8] ${
                   isActive ? "text-[#B18A58]" : "text-[#484640]"
                 }`
@@ -188,6 +210,7 @@ const Navbar = () => {
             >
               <FiUser size={15} /> Login
             </Link>
+
             <Link
               to="/contact"
               className="flex items-center justify-center gap-2 bg-[#252525] text-white py-3 text-sm"

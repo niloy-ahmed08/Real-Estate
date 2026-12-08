@@ -1,4 +1,6 @@
 
+import { motion } from "motion/react";
+
 import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
 import { LuBed, LuBath, LuRuler } from "react-icons/lu";
 
@@ -53,45 +55,132 @@ const featuredProperties: Property[] = [
   },
 ];
 
+// Professional scroll reveal
+const revealVariants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+// Sequential card reveal
+const cardContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
 const Properties = () => {
   return (
-    <section className="bg-w py-24">
+    <section
+      id="featured-properties"
+      className="bg-white py-24"
+    >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
 
         {/* Section Heading */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
-              Exceptional Properties
-            </p>
 
-            <h2 className="font-serif text-4xl leading-tight text-[#202020] sm:text-5xl">
+          {/* Heading Content */}
+          <motion.div
+            variants={cardContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{
+              once: true,
+              amount: 0.25,
+            }}
+          >
+            <motion.p
+              variants={revealVariants}
+              className="mb-4 text-xs font-semibold uppercase tracking-[2px] text-gray-400"
+            >
+              Exceptional Properties
+            </motion.p>
+
+            <motion.h2
+              variants={revealVariants}
+              className="font-serif text-4xl leading-tight text-[#202020] sm:text-5xl"
+            >
               Spaces Worth
               <span className="block text-gray-400">
                 Living In.
               </span>
-            </h2>
+            </motion.h2>
 
-            <p className="mt-4 max-w-md text-sm leading-7 text-gray-500">
+            <motion.p
+              variants={revealVariants}
+              className="mt-4 max-w-md text-sm leading-7 text-gray-500"
+            >
               Explore a collection of distinctive properties
               selected for modern living and lasting value.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
-          <a
+          {/* View All Link */}
+          <motion.a
             href="#properties"
-            className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[1px] text-[#202020] transition-colors hover:text-gray-500"
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            transition={{
+              duration: 0.7,
+              ease: "easeOut",
+              delay: 0.15,
+            }}
+            className="group inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[1px] text-[#202020] transition-colors hover:text-gray-500"
           >
             Discover All Properties
-            <FiArrowUpRight size={17} />
-          </a>
+
+            <FiArrowUpRight
+              size={17}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </motion.a>
         </div>
 
         {/* Property Grid */}
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+          variants={cardContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.12,
+          }}
+        >
           {featuredProperties.map((property) => (
-            <article
+            <motion.article
               key={property.id}
+              variants={revealVariants}
+              whileHover={{
+                y: -5,
+              }}
+              transition={{
+                duration: 0.3,
+                ease: "easeOut",
+              }}
               className="group overflow-hidden bg-white shadow-[0_5px_30px_rgba(0,0,0,0.06)] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.10)]"
             >
               {/* Image */}
@@ -99,6 +188,7 @@ const Properties = () => {
                 <img
                   src={property.image}
                   alt={property.title}
+                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
 
@@ -147,15 +237,19 @@ const Properties = () => {
                 {/* Details Link */}
                 <button
                   type="button"
-                  className="mt-6 flex w-full items-center justify-between border-t border-gray-100 pt-5 text-xs font-bold uppercase tracking-[1px] text-[#202020] transition-colors hover:text-gray-500"
+                  className="group/link mt-6 flex w-full items-center justify-between border-t border-gray-100 pt-5 text-xs font-bold uppercase tracking-[1px] text-[#202020] transition-colors hover:text-gray-500"
                 >
                   Explore Property
-                  <FiArrowUpRight size={18} />
+
+                  <FiArrowUpRight
+                    size={18}
+                    className="transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
+                  />
                 </button>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

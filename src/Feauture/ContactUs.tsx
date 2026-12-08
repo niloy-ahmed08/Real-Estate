@@ -6,6 +6,31 @@ import {
   FiPhone,
   FiMail,
 } from "react-icons/fi";
+import { motion } from "motion/react";
+
+const revealVariants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+const contactContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.13,
+    },
+  },
+};
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -66,48 +91,79 @@ ${formData.message}`
   return (
     <section
       id="contact"
-      className="bg-[#263C32] px-5 py-16 text-white sm:px-8 md:py-20 lg:px-16 lg:py-24"
+      className="overflow-hidden bg-[#263C32] px-5 py-16 text-white sm:px-8 md:py-20 lg:px-16 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
 
         {/* Section Header */}
-        <div className="mb-10 max-w-2xl md:mb-12">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C5A46D]">
+        <motion.div
+          variants={contactContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="mb-10 max-w-2xl md:mb-12"
+        >
+          <motion.span
+            variants={revealVariants}
+            className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C5A46D]"
+          >
             Contact ESTORA
-          </span>
+          </motion.span>
 
-          <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl">
+          <motion.h2
+            variants={revealVariants}
+            className="mt-4 font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl"
+          >
             Let's find the right
             <span className="text-[#C5A46D]"> place for you.</span>
-          </h2>
+          </motion.h2>
 
-          <p className="mt-4 max-w-xl text-sm leading-7 text-white/60">
+          <motion.p
+            variants={revealVariants}
+            className="mt-4 max-w-xl text-sm leading-7 text-white/60"
+          >
             Whether you're buying, selling, or renting, tell us
             what you have in mind. Our team is ready to help.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         {/* Main Content */}
         <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
 
           {/* Contact Details */}
-          <div className="lg:pt-3">
-            <h3 className="font-serif text-2xl">
+          <motion.div
+            variants={contactContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:pt-3"
+          >
+            <motion.h3
+              variants={revealVariants}
+              className="font-serif text-2xl"
+            >
               We'd love to hear from you.
-            </h3>
+            </motion.h3>
 
-            <p className="mt-3 max-w-sm text-sm leading-7 text-white/50">
+            <motion.p
+              variants={revealVariants}
+              className="mt-3 max-w-sm text-sm leading-7 text-white/50"
+            >
               Have a question about a property or need help
               getting started? Reach out to us.
-            </p>
+            </motion.p>
 
             <div className="mt-8 space-y-6">
               {contactDetails.map((item) => {
                 const Icon = item.icon;
 
                 return (
-                  <div key={item.label} className="flex items-center gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 text-[#C5A46D]">
+                  <motion.div
+                    key={item.label}
+                    variants={revealVariants}
+                    className="group flex items-center gap-4"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 text-[#C5A46D] transition-all duration-300 group-hover:border-[#C5A46D] group-hover:bg-white/5">
                       <Icon size={18} strokeWidth={1.5} />
                     </div>
 
@@ -115,26 +171,37 @@ ${formData.message}`
                       <p className="text-[11px] uppercase tracking-wider text-white/40">
                         {item.label}
                       </p>
-                      <p className="mt-1 text-sm font-medium text-white/90">
+
+                      <p className="mt-1 text-sm font-medium text-white/90 transition-colors duration-300 group-hover:text-[#C5A46D]">
                         {item.value}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
 
-            <div className="mt-9 border-t border-white/15 pt-6">
+            <motion.div
+              variants={revealVariants}
+              className="mt-9 border-t border-white/15 pt-6"
+            >
               <p className="font-serif text-xl text-white/90">
                 A better property journey starts with a conversation.
               </p>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Contact Form */}
-          <form
+          <motion.form
             onSubmit={handleSubmit}
-            className="bg-white p-5 text-[#202522] sm:p-8 lg:p-9"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.8,
+              ease: "easeOut",
+            }}
+            className="bg-white p-5 text-[#202522] shadow-xl shadow-black/5 sm:p-8 lg:p-9"
           >
             <div className="mb-7">
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A58B62]">
@@ -165,7 +232,7 @@ ${formData.message}`
                   onChange={handleChange}
                   placeholder="Your name"
                   required
-                  className="w-full border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-[#A58B62]"
+                  className="w-full border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-[#A58B62] focus:bg-white focus:ring-2 focus:ring-[#A58B62]/10"
                 />
               </div>
 
@@ -186,7 +253,7 @@ ${formData.message}`
                   onChange={handleChange}
                   placeholder="you@example.com"
                   required
-                  className="w-full border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-[#A58B62]"
+                  className="w-full border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-[#A58B62] focus:bg-white focus:ring-2 focus:ring-[#A58B62]/10"
                 />
               </div>
 
@@ -206,7 +273,7 @@ ${formData.message}`
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+880"
-                  className="w-full border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-[#A58B62]"
+                  className="w-full border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-[#A58B62] focus:bg-white focus:ring-2 focus:ring-[#A58B62]/10"
                 />
               </div>
 
@@ -225,7 +292,7 @@ ${formData.message}`
                   value={formData.interest}
                   onChange={handleChange}
                   required
-                  className="w-full border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm text-gray-600 outline-none focus:border-[#A58B62]"
+                  className="w-full border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm text-gray-600 outline-none transition-all duration-300 focus:border-[#A58B62] focus:bg-white focus:ring-2 focus:ring-[#A58B62]/10"
                 >
                   <option value="">Select service</option>
                   <option value="Buying">Buying a Property</option>
@@ -252,7 +319,7 @@ ${formData.message}`
                   rows={3}
                   placeholder="Tell us what you're looking for..."
                   required
-                  className="w-full resize-none border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-[#A58B62]"
+                  className="w-full resize-none border border-[#E7E7E2] bg-[#FAFAF8] px-3 py-3 text-sm outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-[#A58B62] focus:bg-white focus:ring-2 focus:ring-[#A58B62]/10"
                 />
               </div>
             </div>
@@ -272,7 +339,7 @@ ${formData.message}`
             <p className="mt-3 text-center text-[11px] text-gray-400">
               We'll use your details only to respond to your inquiry.
             </p>
-          </form>
+          </motion.form>
         </div>
       </div>
     </section>

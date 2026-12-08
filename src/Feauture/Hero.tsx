@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 
 import {
   FiArrowUpRight,
@@ -159,6 +160,32 @@ const budgetOptions: DropdownOption[] = [
   { label: "Under 5 Crore", value: "50000000" },
 ];
 
+// Scroll reveal animation
+const revealVariants = {
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
+// Stagger animation for property cards
+const cardContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
 const CustomDropdown = ({
   label,
   value,
@@ -195,36 +222,47 @@ const CustomDropdown = ({
         />
       </button>
 
-      {isOpen && (
-        <>
-          <button
-            type="button"
-            aria-label="Close dropdown"
-            className="fixed inset-0 z-20 cursor-default"
-            onClick={() => setIsOpen(false)}
-          />
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close dropdown"
+              className="fixed inset-0 z-20 cursor-default"
+              onClick={() => setIsOpen(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            />
 
-          <div className="absolute left-0 top-[calc(100%+18px)] z-30 max-h-60 w-full min-w-[190px] overflow-y-auto border border-[#e8e5de] bg-white py-2 shadow-xl">
-            {options.map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => {
-                  onChange(option.value);
-                  setIsOpen(false);
-                }}
-                className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium text-[#55564f] transition-colors hover:bg-[#f7f5f0] hover:text-[#292a27]"
-              >
-                <span>{option.label}</span>
+            <motion.div
+              className="absolute left-0 top-[calc(100%+18px)] z-30 max-h-60 w-full min-w-[190px] overflow-y-auto border border-[#e8e5de] bg-white py-2 shadow-xl"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.2 }}
+            >
+              {options.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => {
+                    onChange(option.value);
+                    setIsOpen(false);
+                  }}
+                  className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-medium text-[#55564f] transition-colors hover:bg-[#f7f5f0] hover:text-[#292a27]"
+                >
+                  <span>{option.label}</span>
 
-                {value === option.value && (
-                  <FiCheck className="text-[#a88a61]" />
-                )}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
+                  {value === option.value && (
+                    <FiCheck className="text-[#a88a61]" />
+                  )}
+                </button>
+              ))}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -275,29 +313,48 @@ const Hero = () => {
       {/* Hero Section */}
       <div className="mx-auto max-w-[1440px] px-5 pb-20 pt-12 sm:px-8 lg:px-16 lg:pb-28 lg:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+
           {/* Left Content */}
-          <div className="order-2 lg:order-1">
-            <div className="mb-7 flex items-center gap-3">
+          <motion.div
+            className="order-2 lg:order-1"
+            variants={cardContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <motion.div
+              variants={revealVariants}
+              className="mb-7 flex items-center gap-3"
+            >
               <span className="h-px w-10 bg-[#a88a61]" />
 
               <span className="text-[11px] font-bold uppercase tracking-[2.5px] text-[#a88a61]">
                 Find Your Place
               </span>
-            </div>
+            </motion.div>
 
-            <h1 className="max-w-[650px] font-serif text-5xl leading-[1.08] tracking-[-1px] text-[#292a27] sm:text-6xl lg:text-[76px]">
+            <motion.h1
+              variants={revealVariants}
+              className="max-w-[650px] font-serif text-5xl leading-[1.08] tracking-[-1px] text-[#292a27] sm:text-6xl lg:text-[76px]"
+            >
               Discover a Place
               <span className="mt-2 block text-[#a88a61]">
                 Worth Calling Home.
               </span>
-            </h1>
+            </motion.h1>
 
-            <p className="mt-7 max-w-[470px] text-sm font-medium leading-8 text-[#77776f] sm:text-base">
+            <motion.p
+              variants={revealVariants}
+              className="mt-7 max-w-[470px] text-sm font-medium leading-8 text-[#77776f] sm:text-base"
+            >
               Explore thoughtfully selected properties and find a space
               that reflects your lifestyle, ambition and vision of home.
-            </p>
+            </motion.p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-6">
+            <motion.div
+              variants={revealVariants}
+              className="mt-9 flex flex-wrap items-center gap-6"
+            >
               <a
                 href="#properties"
                 className="inline-flex items-center gap-4 bg-[#292a27] px-7 py-4 text-xs font-bold uppercase tracking-[1.5px] text-white transition-colors hover:bg-[#a88a61]"
@@ -337,11 +394,20 @@ const Hero = () => {
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Right Image */}
-          <div className="relative order-1 lg:order-2">
+          <motion.div
+            className="relative order-1 lg:order-2"
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.8,
+              ease: "easeOut",
+            }}
+          >
             <div className="relative h-[370px] overflow-hidden sm:h-[480px] lg:h-[590px]">
               <img
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400"
@@ -367,7 +433,13 @@ const Hero = () => {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 right-5 bg-white px-6 py-4 shadow-xl sm:right-8 sm:px-8">
+            <motion.div
+              className="absolute -bottom-5 right-5 bg-white px-6 py-4 shadow-xl sm:right-8 sm:px-8"
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+            >
               <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#89877f]">
                 Exclusive Collection
               </p>
@@ -375,12 +447,18 @@ const Hero = () => {
               <p className="mt-1 font-serif text-2xl text-[#292a27]">
                 2026
               </p>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* Property Search */}
-        <div className="relative z-10 mt-20 bg-white p-6 shadow-[0_15px_60px_rgba(41,42,39,0.07)] sm:p-8 lg:mt-24">
+        <motion.div
+          className="relative z-10 mt-20 bg-white p-6 shadow-[0_15px_60px_rgba(41,42,39,0.07)] sm:p-8 lg:mt-24"
+          variants={revealVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           <div className="mb-7">
             <h2 className="text-xl font-bold tracking-[-0.5px] text-[#292a27]">
               Find Your Property
@@ -428,7 +506,7 @@ const Hero = () => {
               Search
             </button>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Available Properties / Search Results */}
@@ -436,7 +514,13 @@ const Hero = () => {
         id="properties"
         className="scroll-mt-24 mx-auto max-w-[1440px] px-5 pb-24 sm:px-8 lg:px-16"
       >
-        <div className="mb-9 flex flex-wrap items-end justify-between gap-5 border-b border-[#e5e1d8] pb-6">
+        <motion.div
+          className="mb-9 flex flex-wrap items-end justify-between gap-5 border-b border-[#e5e1d8] pb-6"
+          variants={revealVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           <div>
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[2px] text-[#a88a61]">
               {hasSearched ? "Your Search" : "Explore Our Collection"}
@@ -461,136 +545,168 @@ const Hero = () => {
               Reset Search
             </button>
           )}
-        </div>
+        </motion.div>
 
-        {filteredProperties.length > 0 ? (
-          <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProperties.map((property) => (
-              <article
-                key={property.id}
-                className="group bg-white"
-              >
-                <div className="relative h-[260px] overflow-hidden">
-                  <img
-                    src={property.image}
-                    alt={property.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+        <AnimatePresence mode="wait">
+          {filteredProperties.length > 0 ? (
+            <motion.div
+              key={`${location}-${propertyType}-${budget}-${hasSearched}`}
+              className="grid gap-7 md:grid-cols-2 lg:grid-cols-3"
+              variants={cardContainerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+            >
+              {filteredProperties.map((property) => (
+                <motion.article
+                  key={property.id}
+                  variants={revealVariants}
+                  className="group bg-white"
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="relative h-[260px] overflow-hidden">
+                    <img
+                      src={property.image}
+                      alt={property.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
 
-                  <span className="absolute left-5 top-5 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[1px] text-[#292a27]">
-                    {property.status}
-                  </span>
-                </div>
-
-                <div className="p-6">
-                  <div className="mb-4 flex items-center gap-2 text-xs font-medium text-[#89877f]">
-                    <FiMapPin className="text-[#a88a61]" />
-                    {property.location}, Bangladesh
-                  </div>
-
-                  <h3 className="text-lg font-bold tracking-[-0.4px] text-[#292a27]">
-                    {property.title}
-                  </h3>
-
-                  <p className="mt-3 text-xl font-bold tracking-[-0.5px] text-[#a88a61]">
-                    {property.priceLabel}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-5 border-y border-[#eeeae2] py-4 text-xs font-medium text-[#77776f]">
-                    {property.bedrooms > 0 && (
-                      <span className="flex items-center gap-2">
-                        <LuBed size={16} />
-                        {property.bedrooms} Beds
-                      </span>
-                    )}
-
-                    {property.bathrooms > 0 && (
-                      <span className="flex items-center gap-2">
-                        <LuBath size={16} />
-                        {property.bathrooms} Baths
-                      </span>
-                    )}
-
-                    <span className="flex items-center gap-2">
-                      <LuRuler size={16} />
-                      {property.area}
+                    <span className="absolute left-5 top-5 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[1px] text-[#292a27]">
+                      {property.status}
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setExpandedProperty(
-                        expandedProperty === property.id
-                          ? null
-                          : property.id
-                      )
-                    }
-                    className="mt-5 flex w-full items-center justify-between text-xs font-bold uppercase tracking-[1px] text-[#292a27] transition-colors hover:text-[#a88a61]"
-                  >
-                    {expandedProperty === property.id
-                      ? "Hide Details"
-                      : "View Details"}
-
-                    <FiArrowUpRight size={17} />
-                  </button>
-
-                  {expandedProperty === property.id && (
-                    <div className="mt-5 border-t border-[#eeeae2] pt-5">
-                      <p className="text-sm font-medium leading-7 text-[#77776f]">
-                        {property.description}
-                      </p>
-
-                      <div className="mt-4 space-y-2 text-xs font-medium text-[#77776f]">
-                        <p>
-                          <strong className="font-bold text-[#292a27]">
-                            Property Type:
-                          </strong>{" "}
-                          {property.type}
-                        </p>
-
-                        <p>
-                          <strong className="font-bold text-[#292a27]">
-                            Location:
-                          </strong>{" "}
-                          {property.location}, Bangladesh
-                        </p>
-
-                        <p>
-                          <strong className="font-bold text-[#292a27]">
-                            Area:
-                          </strong>{" "}
-                          {property.area}
-                        </p>
-                      </div>
+                  <div className="p-6">
+                    <div className="mb-4 flex items-center gap-2 text-xs font-medium text-[#89877f]">
+                      <FiMapPin className="text-[#a88a61]" />
+                      {property.location}, Bangladesh
                     </div>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="bg-white px-5 py-16 text-center">
-            <FiSearch className="mx-auto text-3xl text-[#a88a61]" />
 
-            <h3 className="mt-5 font-serif text-2xl font-bold text-[#292a27]">
-              No Properties Found
-            </h3>
+                    <h3 className="text-lg font-bold tracking-[-0.4px] text-[#292a27]">
+                      {property.title}
+                    </h3>
 
-            <p className="mt-3 text-sm font-medium text-[#89877f]">
-              No properties match your selected filters. Try changing your
-              location, property type or budget.
-            </p>
+                    <p className="mt-3 text-xl font-bold tracking-[-0.5px] text-[#a88a61]">
+                      {property.priceLabel}
+                    </p>
 
-            <button
-              type="button"
-              onClick={handleReset}
-              className="mt-6 bg-[#292a27] px-6 py-3 text-xs font-bold uppercase tracking-[1px] text-white transition-colors hover:bg-[#a88a61]"
+                    <div className="mt-5 flex flex-wrap items-center gap-5 border-y border-[#eeeae2] py-4 text-xs font-medium text-[#77776f]">
+                      {property.bedrooms > 0 && (
+                        <span className="flex items-center gap-2">
+                          <LuBed size={16} />
+                          {property.bedrooms} Beds
+                        </span>
+                      )}
+
+                      {property.bathrooms > 0 && (
+                        <span className="flex items-center gap-2">
+                          <LuBath size={16} />
+                          {property.bathrooms} Baths
+                        </span>
+                      )}
+
+                      <span className="flex items-center gap-2">
+                        <LuRuler size={16} />
+                        {property.area}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedProperty(
+                          expandedProperty === property.id
+                            ? null
+                            : property.id
+                        )
+                      }
+                      className="mt-5 flex w-full items-center justify-between text-xs font-bold uppercase tracking-[1px] text-[#292a27] transition-colors hover:text-[#a88a61]"
+                    >
+                      {expandedProperty === property.id
+                        ? "Hide Details"
+                        : "View Details"}
+
+                      <FiArrowUpRight size={17} />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {expandedProperty === property.id && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{
+                            duration: 0.35,
+                            ease: "easeInOut",
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-5 border-t border-[#eeeae2] pt-5">
+                            <p className="text-sm font-medium leading-7 text-[#77776f]">
+                              {property.description}
+                            </p>
+
+                            <div className="mt-4 space-y-2 text-xs font-medium text-[#77776f]">
+                              <p>
+                                <strong className="font-bold text-[#292a27]">
+                                  Property Type:
+                                </strong>{" "}
+                                {property.type}
+                              </p>
+
+                              <p>
+                                <strong className="font-bold text-[#292a27]">
+                                  Location:
+                                </strong>{" "}
+                                {property.location}, Bangladesh
+                              </p>
+
+                              <p>
+                                <strong className="font-bold text-[#292a27]">
+                                  Area:
+                                </strong>{" "}
+                                {property.area}
+                              </p>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </motion.article>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="no-properties"
+              variants={revealVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="bg-white px-5 py-16 text-center"
             >
-              Show All Properties
-            </button>
-          </div>
-        )}
+              <FiSearch className="mx-auto text-3xl text-[#a88a61]" />
+
+              <h3 className="mt-5 font-serif text-2xl font-bold text-[#292a27]">
+                No Properties Found
+              </h3>
+
+              <p className="mt-3 text-sm font-medium text-[#89877f]">
+                No properties match your selected filters. Try changing your
+                location, property type or budget.
+              </p>
+
+              <button
+                type="button"
+                onClick={handleReset}
+                className="mt-6 bg-[#292a27] px-6 py-3 text-xs font-bold uppercase tracking-[1px] text-white transition-colors hover:bg-[#a88a61]"
+              >
+                Show All Properties
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
