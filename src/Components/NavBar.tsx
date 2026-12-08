@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import type { NavLinkRenderProps } from "react-router";
-import type { KeyboardEvent } from "react";
 
 import {
   FiMenu,
@@ -43,22 +42,22 @@ const Navbar = () => {
   }, [pathname]);
 
   // Body scroll lock + Escape key
-  useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+     useEffect(() => {
+  document.body.style.overflow = isMenuOpen ? "hidden" : "";
 
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsMenuOpen(false);
-      }
-    };
+  const onKey = (e: globalThis.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      setIsMenuOpen(false);
+    }
+  };
 
-    window.addEventListener("keydown", onKey);
+  window.addEventListener("keydown", onKey);
 
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [isMenuOpen]);
+  return () => {
+    document.body.style.overflow = "";
+    window.removeEventListener("keydown", onKey);
+  };
+}, [isMenuOpen]);
 
   // Desktop active link style
   const desktopLink = ({ isActive }: NavLinkRenderProps) =>
